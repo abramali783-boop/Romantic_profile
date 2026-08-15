@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>For You ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --pink: #ff4f91;
+      --light-pink: #ff8fba;
+      --dark: #08070d;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,105,160,0.35);
+      --text: #fff;
+      --muted: #cfc5cb;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,0,90,.12), transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(255,40,120,.10), transparent 30%),
+        var(--dark);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* =========================
+       LOADER
+    ========================= */
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #050409;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity .8s ease, visibility .8s ease;
+    }
+
+    #loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-heart {
+      font-size: 65px;
+      animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.25);
+      }
+    }
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      color: #ff4f91;
+      font-size: 20px;
+      animation: floatHeart linear forwards;
+      opacity: .7;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      15% {
+        opacity: .8;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+
+      background:
+        linear-gradient(rgba(4,2,8,.48), rgba(4,2,8,.82)),
+        radial-gradient(circle at center, #5b071f, #08070d 65%);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .25;
+    }
+
+    .hero::before {
+      width: 400px;
+      height: 400px;
+      background: #ff004f;
+      left: -150px;
+      top: -100px;
+    }
+
+    .hero::after {
+      width: 350px;
+      height: 350px;
+      background: #ff3c8c;
+      right: -100px;
+      bottom: -100px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 800px;
+      padding: 30px;
+    }
+
+    .small-title {
+      font-family: "Dancing Script", cursive;
+      color: #ff8fba;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(60px, 10vw, 110px);
+      line-height: .9;
+      color: #fff;
+      text-shadow:
+        0 0 10px #ff4f91,
+        0 0 30px rgba(255,79,145,.6);
+    }
+
+    .hero h1 span {
+      color: #ff639d;
+    }
+
+    .hero p {
+      margin: 25px auto;
+      color: #e9dfe4;
+      max-width: 600px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #ff3f86, #ff76aa);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(255,55,130,.3);
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 15px 40px rgba(255,55,130,.5);
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ff9bc0;
+      animation: bounce 1.5s infinite;
+      z-index: 3;
+    }
+
+    @keyframes bounce {
+      50% {
+        transform: translate(-50%, 10px);
+      }
+    }
+
+    /* =========================
+       MUSIC BUTTON
+    ========================= */
+
+    .music-btn {
+      position: fixed;
+      right: 25px;
+      top: 25px;
+      z-index: 100;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(20,10,18,.75);
+      color: white;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      font-size: 18px;
+    }
+
+    /* =========================
+       NAV
+    ========================= */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5,4,9,.8);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 16px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-family: "Dancing Script", cursive;
+      font-size: 28px;
+      color: #ff79aa;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #eee;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #ff70a5;
+    }
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    section {
+      padding: 100px 7%;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+      font-family: "Dancing Script", cursive;
+      font-size: 55px;
+      color: #ff86b3;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* =========================
+       PROFILE
+    ========================= */
+
+    .profile {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .profile-img {
+      width: 320px;
+      height: 320px;
+      margin: auto;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #ff3e83, #ffb1cc, #ff3e83);
+      box-shadow: 0 0 50px rgba(255,50,130,.3);
+    }
+
+    .profile-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #100b12;
+    }
+
+    .profile-content h3 {
+      font-family: "Dancing Script", cursive;
+      color: #ff86b3;
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    .profile-content h4 {
+      color: #ffbad2;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .profile-content p {
+      color: #cfc6cc;
+      line-height: 2;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* =========================
+       STORY
+    ========================= */
+
+    .timeline {
+      max-width: 1000px;
+      margin: auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(#ff4d91, transparent);
+    }
+
+    .timeline-item {
+      width: 50%;
+      padding: 25px 50px;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(even) {
+      margin-left: 50%;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: #160b12;
+      border: 2px solid #ff5796;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      top: 25px;
+      color: #ff78aa;
+      box-shadow: 0 0 25px rgba(255,60,130,.3);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-dot {
+      right: -22px;
+    }
+
+    .timeline-item:nth-child(even) .timeline-dot {
+      left: -22px;
+    }
+
+    .timeline-card {
+      padding: 25px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .timeline-card h3 {
+      color: #ff8bb5;
+      margin-bottom: 10px;
+    }
+
+    .timeline-card p {
+      color: #cfc6cc;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       MEMORIES
+    ========================= */
+
+    .gallery {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .photo {
+      height: 240px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .photo:hover img {
+      transform: scale(1.12);
+    }
+
+    .photo::after {
+      content: "❤️";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 35px;
+      background: rgba(255,20,100,.2);
+      opacity: 0;
+      transition: .3s;
+    }
+
+    .photo:hover::after {
+      opacity: 1;
+    }
+
+    /* =========================
+       REASONS
+    ========================= */
+
+    .reasons {
+      max-width: 1100px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .reason-card {
+      padding: 30px 20px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--card);
+      transition: .3s;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255,60,130,.08);
+    }
+
+    .reason-icon {
+      font-size: 35px;
+      margin-bottom: 20px;
+    }
+
+    .reason-card h3 {
+      color: #ff8eb8;
+      margin-bottom: 10px;
+    }
+
+    .reason-card p {
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* =========================
+       QUESTION
+    ========================= */
+
+    .question-box {
+      max-width: 750px;
+      margin: auto;
+      padding: 60px 30px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: linear-gradient(
+        145deg,
+        rgba(255,50,120,.08),
+        rgba(255,255,255,.03)
+      );
+    }
+
+    .question-box h2 {
+      font-family: "Dancing Script", cursive;
+      font-size: 45px;
+      color: #ff91ba;
+      margin-bottom: 30px;
+    }
+
+    .answers {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .answer {
+      padding: 13px 28px;
+      border-radius: 50px;
+      border: 1px solid #ff5c98;
+      color: white;
+      background: transparent;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .answer:hover {
+      background: #ff4f91;
+    }
+
+    #answerText {
+      min-height: 30px;
+      margin-top: 25px;
+      color: #ffb1ce;
+      font-size: 14px;
+    }
+
+    /* =========================
+       FINAL
+    ========================= */
+
+    .final {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+
+      background:
+        radial-gradient(circle at center, rgba(255,30,100,.2), transparent 55%);
+    }
+
+    .final-content {
+      max-width: 800px;
+    }
+
+    .final h2 {
+      font-family: "Dancing Script", cursive;
+      font-size: clamp(50px, 8vw, 80px);
+      color: #ff8eb8;
+      line-height: 1.2;
+    }
+
+    .final p {
+      color: #d7ccd2;
+      line-height: 2;
+      margin: 25px 0;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.9);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-box {
+      max-width: 600px;
+      width: 100%;
+      text-align: center;
+      padding: 40px;
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      background: #100b12;
+      animation: modalIn .4s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        transform: scale(.7);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-box h2 {
+      font-family: "Dancing Script", cursive;
+      color: #ff8db8;
+      font-size: 45px;
+      margin-bottom: 20px;
+    }
+
+    .close-modal {
+      margin-top: 25px;
+      padding: 10px 25px;
+      border-radius: 50px;
+      border: 1px solid #ff5796;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: #8e858a;
+      font-size: 12px;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media(max-width: 850px) {
+
+      nav ul {
+        display: none;
+      }
+
+      .profile {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .reasons {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline::before {
+        left: 20px;
+      }
+
+      .timeline-item,
+      .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding-left: 60px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-dot,
+      .timeline-item:nth-child(even) .timeline-dot {
+        left: -2px;
+        right: auto;
+      }
+    }
+
+    @media(max-width: 550px) {
+
+      section {
+        padding: 75px 20px;
+      }
+
+      .hero h1 {
+        font-size: 65px;
+      }
+
+      .profile-img {
+        width: 250px;
+        height: 250px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .photo {
+        height: 180px;
+      }
+
+      .reasons {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-heart">❤️</div>
+  </div>
+
+  <!-- FLOATING HEARTS -->
+  <div class="hearts" id="hearts"></div>
+
+  <!-- MUSIC -->
+  <audio id="music" loop>
+    <!--
+      Apni song file ka naam yaha daalo.
+
+      Example:
+      <source src="song.mp3" type="audio/mpeg">
+    -->
+  </audio>
+
+  <button class="music-btn" id="musicBtn" title="Music">
+    🎵
+  </button>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+
+    <div class="hero-content">
+
+      <div class="small-title">
+        A little something...
+      </div>
+
+      <h1>
+        Hey Beautiful <span>♥</span>
+      </h1>
+
+      <p>
+        You're the best part of my every day.
+        <br>
+        Tap the button below to see something special,
+        made just for you. 💕
+      </p>
+
+      <button class="btn" onclick="enterLove()">
+        Tap to Enter 💕
+      </button>
+
+    </div>
+
+    <div class="scroll-down">
+      ↓
+    </div>
+
+  </header>
+
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-container">
+
+      <a href="#home" class="logo">
+        For You ❤️
+      </a>
+
+      <ul>
+        <li><a href="#profile">Home</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#memories">Memories</a></li>
+        <li><a href="#reasons">Why You</a></li>
+        <li><a href="#final">For You</a></li>
+      </ul>
+
+    </div>
+  </nav>
+
+
+  <!-- PROFILE -->
+  <section id="profile">
+
+    <div class="profile">
+
+      <div class="profile-img">
+
+        <!-- PHOTO CHANGE KARNE KE LIYE -->
+        <img
+          src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80"
+          alt="Beautiful"
+        >
+
+      </div>
+
+      <div class="profile-content">
+
+        <h3>Hi, Beautiful 💕</h3>
+
+        <h4>You mean the world to me.</h4>
+
+        <p>
+          You make my heart smile in ways I can't explain.
+          Thank you for being such a beautiful part of my life.
+          Every little moment with you somehow becomes a memory
+          I want to keep forever.
+        </p>
+
+        <button class="btn" onclick="showMessage()">
+          Know More About Us ✨
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STORY -->
+  <section id="story">
+
+    <div class="section-title">
+
+      <h2>Our Story ❤️</h2>
+
+      <p>
+        Every love story is beautiful, but ours is my favorite.
+      </p>
+
+    </div>
+
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot">♡</div>
+
+        <div class="timeline-card">
+
+          <h3>We Met</h3>
+
+          <p>
+            The day I met you, something inside me
+            quietly knew that you were special.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot">💬</div>
+
+        <div class="timeline-card">
+
+          <h3>First Conversation</h3>
+
+          <p>
+            Our first conversation may have been simple,
+            but somehow it stayed in my heart.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot">❤️</div>
+
+        <div class="timeline-card">
+
+          <h3>Fell For You</h3>
+
+          <p>
+            You made me laugh, you made me care,
+            and slowly you became someone very special.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot">🎁</div>
+
+        <div class="timeline-card">
+
+          <h3>Special Moments</h3>
+
+          <p>
+            Every moment with you became a little
+            memory that I wanted to keep forever.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <div class="timeline-item">
+
+        <div class="timeline-dot">∞</div>
+
+        <div class="timeline-card">
+
+          <h3>Forever & Always</h3>
+
+          <p>
+            No matter what happens,
+            I'll always be grateful that our paths crossed.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MEMORIES -->
+  <section id="memories">
+
+    <div class="section-title">
+
+      <h2>Our Memories 📸</h2>
+
+      <p>
+        Some moments deserve to be remembered forever.
+      </p>
+
+    </div>
+
+
+    <div class="gallery">
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1496440737103-cd596325d314?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="photo" onclick="openPhoto(this)">
+        <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- WHY YOU -->
+  <section id="reasons">
+
+    <div class="section-title">
+
+      <h2>Why You're Special 💗</h2>
+
+      <p>
+        Just a few reasons out of a million...
+      </p>
+
+    </div>
+
+
+    <div class="reasons">
+
+      <div class="reason-card">
+
+        <div class="reason-icon">
+          😊
+        </div>
+
+        <h3>Your Smile</h3>
+
+        <p>
+          Your smile can make even an ordinary
+          day feel special.
+        </p>
+
+      </div>
+
+
+      <div class="reason-card">
+
+        <div class="reason-icon">
+          ❤️
+        </div>
+
+        <h3>Your Heart</h3>
+
+        <p>
+          You have a beautiful heart,
+          and that's something I admire.
+        </p>
+
+      </div>
+
+
+      <div class="reason-card">
+
+        <div class="reason-icon">
+          🌸
+        </div>
+
+        <h3>Your Nature</h3>
+
+        <p>
+          The way you understand and care
+          makes you truly different.
+        </p>
+
+      </div>
+
+
+      <div class="reason-card">
+
+        <div class="reason-icon">
+          ∞
+        </div>
+
+        <h3>You + Me</h3>
+
+        <p>
+          Somehow, being around you just
+          feels right.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- QUESTION -->
+  <section>
+
+    <div class="question-box">
+
+      <h2>
+        Do you know how special you are to me? 💕
+      </h2>
+
+      <div class="answers">
+
+        <button class="answer" onclick="answer('yes')">
+          YES ❤️
+        </button>
+
+        <button class="answer" onclick="answer('ofcourse')">
+          Of Course 😌
+        </button>
+
+      </div>
+
+      <div id="answerText"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FINAL -->
+  <section class="final" id="final">
+
+    <div class="final-content">
+
+      <h2>
+        And if you ever forget
+        how special you are...
+      </h2>
+
+      <p>
+        Just come back here. ❤️
+        <br>
+        Because there will always be someone
+        who thinks you're worth writing a whole
+        website about.
+      </p>
+
+      <button class="btn" onclick="openSurprise()">
+        One More Thing... 💌
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <footer>
+    Made with ❤️ just for you
+  </footer>
+
+
+  <!-- MODAL -->
+  <div class="modal" id="modal">
+
+    <div class="modal-box">
+
+      <h2 id="modalTitle">
+        For You ❤️
+      </h2>
+
+      <p id="modalText">
+        You are one of the most beautiful chapters
+        of my life.
+      </p>
+
+      <button class="close-modal" onclick="closeModal()">
+        Close ❤️
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* =========================
+       LOADER
+    ========================= */
+
+    window.addEventListener("load", () => {
+
+      setTimeout(() => {
+
+        document
+          .getElementById("loader")
+          .classList.add("hide");
+
+      }, 1000);
+
+    });
+
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    const heartsContainer =
+      document.getElementById("hearts");
+
+    function createHeart() {
+
+      const heart =
+        document.createElement("div");
+
+      heart.className = "heart";
+
+      const hearts = [
+        "❤️",
+        "💕",
+        "💗",
+        "💖",
+        "💓",
+        "💘"
+      ];
+
+      heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+      heart.style.fontSize =
+        (12 + Math.random() * 25) + "px";
+
+      heart.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 12000);
+    }
+
+    setInterval(createHeart, 700);
+
+
+    /* =========================
+       ENTER LOVE
+    ========================= */
+
+    function enterLove() {
+
+      document
+        .getElementById("profile")
+        .scrollIntoView({
+          behavior: "smooth"
+        });
+
+      createHeart();
+      createHeart();
+      createHeart();
+
+      startMusic();
+
+    }
+
+
+    /* =========================
+       MUSIC
+    ========================= */
+
+    const music =
+      document.getElementById("music");
+
+    const musicBtn =
+      document.getElementById("musicBtn");
+
+    let playing = false;
+
+
+    function startMusic() {
+
+      if (!music.src) {
+
+        /*
+          Song file add nahi hai.
+
+          Agar song add karna hai:
+          <source src="song.mp3" type="audio/mpeg">
+
+          aur song.mp3 ko index.html ke same folder me rakho.
+        */
+
+        return;
+      }
+
+      music.play()
+        .then(() => {
+
+          playing = true;
+          musicBtn.innerHTML = "🔊";
+
+        })
+        .catch(() => {});
+
+    }
+
+
+    musicBtn.addEventListener("click", () => {
+
+      if (!music.src) {
+
+        alert(
+          "Pehle HTML me song.mp3 add karo ❤️"
+        );
+
+        return;
+      }
+
+      if (playing) {
+
+        music.pause();
+        playing = false;
+        musicBtn.innerHTML = "🎵";
+
+      } else {
+
+        music.play();
+        playing = true;
+        musicBtn.innerHTML = "🔊";
+
+      }
+
+    });
+
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    const modal =
+      document.getElementById("modal");
+
+    const modalTitle =
+      document.getElementById("modalTitle");
+
+    const modalText =
+      document.getElementById("modalText");
+
+
+    function showMessage() {
+
+      modalTitle.innerHTML =
+        "A Little Secret 💕";
+
+      modalText.innerHTML =
+        `
+        I don't know when it happened,
+        but somewhere between our conversations,
+        laughs and little moments...
+
+        you became someone incredibly special to me. ❤️
+        `;
+
+      modal.classList.add("active");
+
+    }
+
+
+    function openSurprise() {
+
+      modalTitle.innerHTML =
+        "One More Thing... 💌";
+
+      modalText.innerHTML =
+        `
+        If I could give you one thing in life,
+        I would give you the ability to see yourself
+        through my eyes.
+
+        Then you would finally understand
+        just how special you really are. ❤️
+
+        <br><br>
+
+        And yes...
+        you're stuck with this smile-stealing person now. 😌💕
+        `;
+
+      modal.classList.add("active");
+
+      for(let i = 0; i < 15; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+
+    }
+
+
+    function closeModal() {
+
+      modal.classList.remove("active");
+
+    }
+
+
+    /* =========================
+       QUESTION
+    ========================= */
+
+    function answer(type) {
+
+      const text =
+        document.getElementById("answerText");
+
+      if(type === "yes") {
+
+        text.innerHTML =
+          "Good... because I was going to remind you anyway. 😌❤️";
+
+      } else {
+
+        text.innerHTML =
+          "Of course you know... but I'm still going to tell you every day. 💕";
+
+      }
+
+      for(let i = 0; i < 8; i++) {
+
+        setTimeout(createHeart, i * 150);
+
+      }
+
+    }
+
+
+    /* =========================
+       PHOTO MODAL
+    ========================= */
+
+    function openPhoto(element) {
+
+      const image =
+        element.querySelector("img");
+
+      modalTitle.innerHTML =
+        "A Beautiful Memory ❤️";
+
+      modalText.innerHTML =
+        `
+        Some pictures are just pictures...
+        and some become memories. 💕
+        `;
+
+      modal.classList.add("active");
+
+    }
+
+
+    /* =========================
+       ESC CLOSE
+    ========================= */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if(event.key === "Escape") {
+          closeModal();
+        }
+
+      }
+    );
+
+
+    /* =========================
+       CLICK OUTSIDE MODAL
+    ========================= */
+
+    modal.addEventListener(
+      "click",
+      (event) => {
+
+        if(event.target === modal) {
+          closeModal();
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
